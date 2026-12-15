@@ -1,0 +1,19 @@
+[package]
+name = "eclipse_rs"
+version = "0.1.0"
+edition = "2021"
+description = "Eclipse: port parcial a Rust (registro de modulos, config, math y KillauraR)"
+
+# El nombre de la libreria coincide con libReverseSigma.so del proyecto C++.
+[lib]
+name = "ReverseSigma"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = true
+panic = "abort"
+strip = true
